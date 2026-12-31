@@ -62,6 +62,12 @@ public class SimulationControl : MonoBehaviour
                 arrow.OnSimulationStart();
     }
 
+    // 給條件式（IfStatement）用：模擬中才會暫停
+    public void Pause()
+    {
+        if (IsRunning) SetRunning(false);
+    }
+
     // 接到 Restart 按鈕
     public void Restart()
     {

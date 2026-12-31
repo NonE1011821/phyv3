@@ -115,6 +115,6 @@ public class SelectionManager : MonoBehaviour
     public static bool TypingInInputField()
     {
         var go = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
-        return go != null && go.GetComponent<TMP_InputField>() != null;
+        return go != null && go.TryGetComponent(out TMP_InputField field) && field.isFocused;   // 按 Enter 確認後就不算在打字
     }
 }
